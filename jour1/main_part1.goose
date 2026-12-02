@@ -10,7 +10,7 @@ fn main() {
 	var max1: u64 = 0;
 	var max2: u64 = 0;
 	let freqs: u64[1000] = [0; 1000];
-	for w in words(out){
+	each_word(out){ w=>
 		let num,ok = parse_uint(w);
 		freqs[num]++;
 		if num!=max0 && num!=max1 && num!= max2{
@@ -26,9 +26,9 @@ fn main() {
 			}
 
 		}else{
-			cswap(max0,max1,freqs);
 			cswap(max1,max2,freqs);
-			cswap(max0,max2,freqs);
+			cswap(max0,max1,freqs);
+			//cswap(max0,max2,freqs);
 		}
 	}
 	print(max0*max1*max2);
