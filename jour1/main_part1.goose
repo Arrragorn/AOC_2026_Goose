@@ -3,7 +3,7 @@ import dictionary;
 import os;
 
 fn main() {
-	let filename = "input.txt";
+	let filename = "jour1/input.txt";
 	var out: u8[>..] = [];
 	guard read_file(filename,out) else { print("cannot read ", filename); exit(1); }
 	var max0: u64 = 0;
