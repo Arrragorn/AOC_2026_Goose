@@ -1,0 +1,25 @@
+import std;
+import os;
+
+fn main(){
+    let filename = "jour3/input.txt";
+	var out: u8[>..] = [];
+	guard read_file(filename,out) else { print("cannot read ", filename); exit(1);}
+    let rows = split(out,'\n');
+    const m = rows.len;
+    const n = rows[0].len;
+    var res=0;
+    for size in 1..m.min(n){
+        for i in 0..(m-size){
+            for j in 0..(n-size){
+                if rows[i][j]=='#' &&
+                rows[i+size][j]=='#' &&
+                rows[i][j+size]=='#' &&
+                rows[i+size][j+size]=='#'{
+                    res++;
+                }
+            }
+        }
+    }
+    print(res);
+}
