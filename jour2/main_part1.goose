@@ -7,8 +7,7 @@ fn main(){
 	guard read_file(filename,out) else { print("cannot read ", filename); exit(1);}
     var res=0;
     for c in out{
-        let diff = (color_to_pos(c)-res)%6;
-        res += if diff==0 { 6 } else { diff };
+        res += (color_to_pos(c)-res-1)%6+1;
     }
     print(res)
 }
