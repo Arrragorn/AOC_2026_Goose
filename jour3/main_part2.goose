@@ -2,6 +2,7 @@ import std;
 import os;
 
 fn main(){
+    let start = clock_ns();
     let filename = "jour3/input.txt";
 	var out: u8[>..] = [];
 	guard read_file(filename,out) else { print("cannot read ", filename); exit(1);}
@@ -23,5 +24,8 @@ fn main(){
             }
         }
     }
+    let elapsed = clock_ns() - start;
+
     print(res);
+    print("Elapsed time: ", elapsed, " ns");
 }
