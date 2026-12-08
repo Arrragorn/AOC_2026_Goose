@@ -151,6 +151,12 @@ recursive fn dfs1(node:i64,prev1:i64,prev2:i64,dist_2026 : i64[:],offsets: i64[:
             }
         }
         dfs2(a,b,node,dist_2026,offsets,compact_edges);
+    }else{
+        for other in compact_edges[offsets[node]..offsets[node+1]]{
+            if other != prev1 && other != prev2 {
+                dist_2026[other] = dist_2026[node] + 1;
+            }
+        }
     }
 }
 
