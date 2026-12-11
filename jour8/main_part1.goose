@@ -2,7 +2,7 @@ import os;
 
 
 fn main(){
-    let filename = "jour8/input_test2.txt";
+    let filename = "jour8/input.txt";
 	var out: u8[>..] = [];
 	guard read_file(filename,out) else { print("cannot read ", filename); exit(1);}
     let lines = split(out,'\n');
@@ -15,18 +15,18 @@ fn main(){
 
     let res: u8[>..] = [];
     for i in 0..length{
-        var i = i+start;
-        print("**********");
+        var i = i+start-1;
+        //print("**********");
         while i>=seed.len{
-            print("char ",i);
-            let step = isqrt(1+8*(i-seed.len+1))/2;
-            print("step ",step);
-            let char_len = step-1;
-            let pivot = (char_len*(char_len-1))/2;
-            print("pivot ",pivot);
-            i = char_len-(i-pivot-seed.len)+pivot;
-            print("new i ",i);
-
+            //print("char ",i);
+            let step = (isqrt(1+8*(i-seed.len))+1)/2;
+            //print("step ",step);
+            let read_pos = step-1;
+            let pivot = (step*(step-1))/2+seed.len;
+            //print("pivot ",pivot);
+            i = step-1-(i-pivot)+read_pos;
+            //print("new i ",i);
+           
         }
         res.push(seed[i]);
     }
