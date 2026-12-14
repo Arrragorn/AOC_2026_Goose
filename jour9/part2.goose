@@ -1,6 +1,6 @@
 import os;
 
-enum Circuit {O, X, U}
+enum Circuit {O, X, U, UX}
 fn main(){
     const filename = "jour9/input.txt";
 	var out: u8[>..] = [];
@@ -130,6 +130,50 @@ fn main(){
         }
     }
 
+    //dinic
+    let levels : u64[>..] = [];
+    levels.push_n(0,mainframe.len);
+
+
+
+    let source = 1;
+    let sink = 0;
+
+    fn bfs_dinic()->bool{
+        let incomming : i64[>..] = [];
+        incomming.push(source);
+        var head=0;
+        levels[source]=1;
+
+        while(head<incomming.len){
+            let idx = incomming[head];
+            head++;
+            for dir in 0..4{
+                let new_idx = idx+nei_offset[dir];
+                if (mainframe[idx][dir] == Circuit.O || mainframe[idx][dir] == Circuit.U) && levels[new_idx]==0{
+                    levels[new_idx] = levels[idx]+1;
+                    incomming.push(new_idx);
+                }
+            }
+        }
+        return levels[sink]!=0;
+    }
+
+    recursive fn dfs_dinic(idx: i64, flow: i64)->i64{
+        if idx==sink{
+            return flow;
+        }
+        for dir in 0..4{
+            let new_idx = idx+nei_offset[dir];
+            if (mainframe[idx][dir] == Circuit.O || mainframe[idx][dir] == Circuit.U) && levels[new_idx]==levels[idx]+1{
+                let pushed = dfs_dinic(new_idx, flow);
+                if pushed>0{
+                    return pushed;
+                }
+            }
+        }
+        return 0;
+    }
 
     var res =0;
     for i in 0..m{
