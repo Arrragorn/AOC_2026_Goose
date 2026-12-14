@@ -97,6 +97,40 @@ fn main(){
             dfs(get_idx(i,j,n));
         }
     }
+
+
+
+    recursive fn dfs2(idx: i64, prev_idx: i64,remaining: i64)->bool{
+        if remaining==0{
+            return true;
+        }
+        var unknown_count=0;
+        var pass_count=0;
+        var block_count=0;
+        
+        for dir in 0..4{
+            if mainframe[idx][dir] == Circuit.U{
+                unknown_count++;
+            }else if mainframe[idx][dir] == Circuit.O{
+                pass_count++;
+            }else{
+                block_count++;
+            }
+        }
+
+        if unknown_count==0{
+            for dir in 0..4{
+                let new_idx = idx+nei_offset[dir];
+                if mainframe[idx][dir] == Circuit.O && new_idx!=prev_idx{
+                    return dfs2(new_idx,idx,remaining-1);
+                }
+            }
+        }else if unknown_count==1{
+            
+        }
+    }
+
+
     var res =0;
     for i in 0..m{
         for j in 0..n{
