@@ -14,12 +14,29 @@ fn main() {
         }
         const m = lines.len;
         const n= lines[0].len;
-        let robots_pos: i64[2][>..]  = [];
-        for l in lines{
-            for c in l{
-
+        var blk_res =0;
+        let visited : bool[>..] = [];
+        visited.push_n(false,n*m);
+        for l,i in lines{
+            for c,j in l{
+                if c=='@'{
+                    let a: i64[2][>..] = [];
+                    let b: i64[2][>..] = [];
+                    let incomming = a;
+                    let ougoing = b;
+                    incomming.push([i,j]);
+                    while incomming.len>0{
+                        for ij in incomming{
+                            const i = ij[0];
+                            const j = ij[1];
+                            if lines[i][j]=='S'{
+                                break;
+                            }
+                        }
+                    }
+                }
             }
         }
-        
+
     }
 }
