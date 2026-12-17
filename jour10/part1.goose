@@ -22,21 +22,28 @@ fn main() {
                 if c=='@'{
                     let a: i64[2][>..] = [];
                     let b: i64[2][>..] = [];
-                    let incomming = a;
-                    let ougoing = b;
+                    var incomming = a;
+                    var outgoing = b;
                     incomming.push([i,j]);
+                    var found = false;
                     while incomming.len>0{
                         for ij in incomming{
                             const i = ij[0];
                             const j = ij[1];
-                            if lines[i][j]=='S'{
-                                break;
-                            }
+                            found = lines[i][j]=='S';
+                            guard !found;
+                                                        
                         }
+                        guard !found;
+                        incomming.clear();
+                        let tmp = incomming;
+                        incomming .= outgoing;
+                        outgoing .= tmp;
+                        blk_res ++;
                     }
                 }
             }
-        }
+        }   
 
     }
 }
